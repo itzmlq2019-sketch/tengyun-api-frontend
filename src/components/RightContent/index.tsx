@@ -16,7 +16,7 @@ export const SelectLang: React.FC = () => {
 export const Question: React.FC = () => {
   return (
     <a
-      href="https://pro.ant.design/docs/getting-started"
+      href="https://github.com/itzmlq2019-sketch/tengyun-api-platform/blob/main/docs/SECURE_SETUP.md"
       target="_blank"
       rel="noreferrer"
       style={{
