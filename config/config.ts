@@ -85,7 +85,7 @@ export default defineConfig({
    */
   title: '腾云 API 开放平台',
   layout: {
-    locale: true,
+    locale: false,
     ...defaultSettings,
   },
   /**

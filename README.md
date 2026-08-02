@@ -1,132 +1,66 @@
-Language: 🇺🇸 | [🇨🇳](./README.zh-CN.md) | [🇷🇺](./README.ru-RU.md) | [🇹🇷](./README.tr-TR.md) | [🇯🇵](./README.ja-JP.md) | [🇫🇷](./README.fr-FR.md) | [🇵🇹](./README.pt-BR.md) | [🇸🇦](./README.ar-DZ.md) | [🇪🇸](./README.es-ES.md)
+# 腾云 API 开放平台前端
 
-<h1 align="center">Ant Design Pro</h1>
+腾云 API 开放平台的管理端与用户控制台，基于 React 19、Ant Design Pro 和 Umi Max 构建。前端已接入项目后端接口，不再是 Ant Design Pro 示例站点。
 
-<div align="center">
+## 功能
 
-An out-of-box UI solution for enterprise applications as a React boilerplate.
+- 账号登录、会话状态与退出登录
+- API 运行概览和调用统计
+- 接口目录、在线调试及上下线管理
+- 用户接口授权与调用额度发放
+- 调用日志和计费状态查询
+- 管理员用户视图与 Access Key 信息
 
-[![CI](https://github.com/ant-design/ant-design-pro/actions/workflows/ci.yml/badge.svg)](https://github.com/ant-design/ant-design-pro/actions/workflows/ci.yml)
-[![Preview Deploy](https://github.com/ant-design/ant-design-pro/actions/workflows/preview-deploy.yml/badge.svg)](https://github.com/ant-design/ant-design-pro/actions/workflows/preview-deploy.yml)
-[![Build With Umi](https://img.shields.io/badge/build%20with-umi-028fe4.svg?style=flat-square)](http://umijs.org/)
-[![Checked with Biome](https://img.shields.io/badge/Checked_with-Biome-60a5fa?style=flat&logo=biome)](https://biomejs.dev)
-[![](https://badgen.net/badge/icon/Ant%20Design?icon=https://gw.alipayobjects.com/zos/antfincdn/Pp4WPgVDB3/KDpgvguMpGfqaHPjicRK.svg&label)](https://ant.design/)
+## 一键演示
 
-![](https://github.com/user-attachments/assets/fde29061-3d9a-4397-8ac2-397b0e033ef5)
-
-</div>
-
-- Preview: http://preview.pro.ant.design
-- Home Page: http://pro.ant.design
-- Documentation: http://pro.ant.design/docs/getting-started
-- ChangeLog: http://pro.ant.design/docs/changelog
-- FAQ: http://pro.ant.design/docs/faq
-
-## Features
-
-- :bulb: **TypeScript**: A language for application-scale JavaScript
-- :scroll: **Blocks**: Build page with block template
-- :gem: **Neat Design**: Follow [Ant Design specification](http://ant.design/)
-- :triangular_ruler: **Common Templates**: Typical templates for enterprise applications
-- :rocket: **State of The Art Development**: Newest development stack of React/umi/dva/antd
-- :iphone: **Responsive**: Designed for variable screen sizes
-- :art: **Theming**: Customizable theme with simple config
-- :globe_with_meridians: **International**: Built-in i18n solution
-- :gear: **Best Practices**: Solid workflow to make your code healthy
-- :1234: **Mock development**: Easy to use mock development solution
-- :white_check_mark: **UI Test**: Fly safely with unit and e2e tests
-
-## Templates
-
-```
-- Dashboard
-  - Analytic
-  - Monitor
-  - Workspace
-- Form
-  - Basic Form
-  - Step Form
-  - Advanced From
-- List
-  - Standard Table
-  - Standard List
-  - Card List
-  - Search List (Project/Applications/Article)
-- Profile
-  - Simple Profile
-  - Advanced Profile
-- Account
-  - Account Center
-  - Account Settings
-- Result
-  - Success
-  - Failed
-- Exception
-  - 403
-  - 404
-  - 500
-- User
-  - Login
-  - Register
-  - Register Result
-```
-
-## Usage
-
-### Use bash
-
-We provide pro-cli to quickly initialize scaffolding.
+演示模式使用仅限开发环境的本地 Mock 数据，不需要启动 MySQL、Redis、Nacos 或 Java 服务。
 
 ```bash
-# use npm
-npm i @ant-design/pro-cli -g
-pro create myapp
+npm install
+npm run demo
 ```
 
-select umi version
+浏览器打开 <http://localhost:8000/>，应用会自动进入登录页。使用：
 
-```shell
-🐂 Use umi@4 or umi@3 ? (Use arrow keys)
-❯ umi@4
-  umi@3
+- 账号：`admin`
+- 密码：`12345678`
+
+登录后可以依次查看运行概览、接口目录、授权额度、调用日志和用户管理。Mock 数据不会进入生产构建。
+
+## 连接真实后端
+
+先按照主仓库的 `docs/SECURE_SETUP.md` 启动基础设施和 Java 服务，管理后端默认端口为 `7529`，再运行：
+
+```bash
+npm install
+npm run start:no-mock
 ```
 
-> If the umi@4 version is selected, full blocks are not yet supported.
+开发代理会将 `/user/`、`/interfaceInfo/`、`/userInterfaceInfo/`、`/interfaceInvokeLog/` 和 `/adminOperateLog/` 请求转发到 `http://localhost:7529`。
 
-If you choose umi@3, you can also choose the pro template. Pro is the basic template, which only provides the basic content of the framework operation. Complete contains all blocks, which is not suitable for secondary development as a basic template.
+生产环境可通过 `UMI_APP_API_BASE_URL` 指定 API 基础地址，然后执行：
 
-```shell
-? 🚀 Full or a simple scaffold? (Use arrow keys)
-❯ simple
-  complete
+```bash
+npm run build
 ```
 
-Initialized Git repository:
+构建产物位于 `dist/`。
 
-```shell
-$ git init myapp
+## 质量检查
+
+```bash
+npm exec -- max setup
+npm run tsc
+npm run build
 ```
 
-Install dependencies:
+主仓库的 GitHub Actions 会同时验证 Java 模块和本前端。
 
-```shell
-$ cd myapp && tyarn
-// or
-$ cd myapp && npm install
-```
+## 相关仓库
 
-## Browsers support
+- 主仓库：<https://github.com/itzmlq2019-sketch/tengyun-api-platform>
+- 前端仓库：<https://github.com/itzmlq2019-sketch/tengyun-api-frontend>
 
-Modern browsers.
+## 安全说明
 
-| [<img src="https://raw.githubusercontent.com/alrra/browser-logos/master/src/edge/edge_48x48.png" alt="Edge" width="24px" height="24px" />](http://godban.github.io/browsers-support-badges/)</br>Edge | [<img src="https://raw.githubusercontent.com/alrra/browser-logos/master/src/firefox/firefox_48x48.png" alt="Firefox" width="24px" height="24px" />](http://godban.github.io/browsers-support-badges/)</br>Firefox | [<img src="https://raw.githubusercontent.com/alrra/browser-logos/master/src/chrome/chrome_48x48.png" alt="Chrome" width="24px" height="24px" />](http://godban.github.io/browsers-support-badges/)</br>Chrome | [<img src="https://raw.githubusercontent.com/alrra/browser-logos/master/src/safari/safari_48x48.png" alt="Safari" width="24px" height="24px" />](http://godban.github.io/browsers-support-badges/)</br>Safari | [<img src="https://raw.githubusercontent.com/alrra/browser-logos/master/src/opera/opera_48x48.png" alt="Opera" width="24px" height="24px" />](http://godban.github.io/browsers-support-badges/)</br>Opera |
-| --- | --- | --- | --- | --- |
-| Edge | last 2 versions | last 2 versions | last 2 versions | last 2 versions |
-
-## Contributing
-
-Any type of contribution is welcome, here are some examples of how you may contribute to this project:
-
-- Use Ant Design Pro in your daily work.
-- Submit [issues](http://github.com/ant-design/ant-design-pro/issues) to report bugs or ask questions.
-- Propose [pull requests](http://github.com/ant-design/ant-design-pro/pulls) to improve our code.
+演示账号只存在于本地 Mock 服务中。真实环境不会自动创建默认管理员，也不要将真实数据库密码、Redis 密码、Nacos 凭据、Access Key 或 Secret Key 提交到仓库。
