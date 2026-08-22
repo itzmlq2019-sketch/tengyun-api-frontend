@@ -16,3 +16,16 @@ declare module 'mockjs';
 declare module 'react-fittext';
 
 declare const REACT_APP_ENV: 'test' | 'dev' | 'pre' | false;
+
+declare namespace API {
+  type CurrentUser = {
+    id?: number;
+    name?: string;
+    avatar?: string;
+    access?: string;
+    userAccount?: string;
+    userRole?: 'user' | 'admin';
+    accessKey?: string;
+    secretKey?: string;
+  };
+}

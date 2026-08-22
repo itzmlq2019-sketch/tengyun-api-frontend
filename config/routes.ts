@@ -1,5 +1,6 @@
 export default [
   { name: '登录', path: '/login', layout: false, component: './Login' },
+  { name: '注册', path: '/register', layout: false, component: './Register' },
   {
     path: '/welcome',
     name: '运行概览',
@@ -25,11 +26,24 @@ export default [
     component: './invoke-logs',
   },
   {
+    path: '/quota-records',
+    name: '额度流水',
+    icon: 'transaction',
+    component: './quota-records',
+  },
+  {
     path: '/admin/users',
     name: '用户管理',
     icon: 'team',
     access: 'canAdmin',
     component: './admin-users',
+  },
+  {
+    path: '/admin/audit-logs',
+    name: '审计日志',
+    icon: 'audit',
+    access: 'canAdmin',
+    component: './audit-logs',
   },
   { path: '/', redirect: '/welcome' },
   { path: '*', layout: false, component: './404' },

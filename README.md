@@ -16,7 +16,7 @@
 演示模式使用仅限开发环境的本地 Mock 数据，不需要启动 MySQL、Redis、Nacos 或 Java 服务。
 
 ```bash
-npm install
+npm ci
 npm run demo
 ```
 
@@ -32,7 +32,7 @@ npm run demo
 先按照主仓库的 `docs/SECURE_SETUP.md` 启动基础设施和 Java 服务，管理后端默认端口为 `7529`，再运行：
 
 ```bash
-npm install
+npm ci
 npm run start:no-mock
 ```
 
